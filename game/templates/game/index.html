@@ -1,0 +1,38 @@
+{% extends 'game/base.html' %}
+
+{% block content %}
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-body text-center p-5">
+                    <h1 class="display-4 mb-4">🎉 Yo Nunca Nunca 🎉</h1>
+                    <p class="lead mb-4">Juego multijugador online</p>
+
+                    <div class="d-grid gap-3">
+                        <a href="{% url 'game:create_room' %}" class="btn btn-primary btn-lg">
+                            <i class="bi bi-plus-circle"></i> Crear Sala
+                        </a>
+                        <a href="{% url 'game:join_room' %}" class="btn btn-outline-primary btn-lg">
+                            <i class="bi bi-box-arrow-in-right"></i> Unirse a Sala
+                        </a>
+                    </div>
+
+                    <hr class="my-4">
+
+                    <div class="text-start">
+                        <h5>📋 Cómo Jugar:</h5>
+                        <ul class="list-unstyled">
+                            <li><i class="bi bi-check-circle text-success"></i> 2-10 jugadores por sala</li>
+                            <li><i class="bi bi-check-circle text-success"></i> Cada jugador tiene vidas (3-10)</li>
+                            <li><i class="bi bi-check-circle text-success"></i> Por turnos, se dice "Yo nunca..."</li>
+                            <li><i class="bi bi-check-circle text-success"></i> Si lo has hecho, pierdes una vida</li>
+                            <li><i class="bi bi-check-circle text-success"></i> El último con vidas gana</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

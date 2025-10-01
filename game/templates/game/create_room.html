@@ -1,0 +1,46 @@
+{% extends 'game/base.html' %}
+
+{% block content %}
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-body p-5">
+                    <h2 class="card-title text-center mb-4">Crear Nueva Sala</h2>
+
+                    <form method="post">
+                        {% csrf_token %}
+
+                        <div class="mb-3">
+                            <label for="host_name" class="form-label">Tu Nombre</label>
+                            <input type="text" class="form-control" id="host_name" name="host_name"
+                                   required maxlength="50" placeholder="Ingresa tu nombre">
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="max_lives" class="form-label">Vidas por Jugador (3-10)</label>
+                            <input type="number" class="form-control" id="max_lives" name="max_lives"
+                                   value="5" min="3" max="10" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="max_rounds" class="form-label">Número de Rondas (5-30)</label>
+                            <input type="number" class="form-control" id="max_rounds" name="max_rounds"
+                                   value="10" min="5" max="30" required>
+                        </div>
+
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-primary btn-lg">
+                                <i class="bi bi-plus-circle"></i> Crear Sala
+                            </button>
+                            <a href="{% url 'game:index' %}" class="btn btn-outline-secondary">
+                                <i class="bi bi-arrow-left"></i> Volver
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,365 @@
+{% extends 'game/base.html' %}
+
+{% block title %}Sala {{ room.code }} - Jugando{% endblock %}
+
+{% block extra_css %}
+<style>
+    .question-box {
+        min-height: 200px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.5rem;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        border-radius: 15px;
+        padding: 30px;
+        text-align: center;
+    }
+    .answer-btn {
+        font-size: 1.2rem;
+        padding: 15px;
+    }
+    .chat-box {
+        height: 300px;
+        overflow-y: auto;
+        border: 1px solid #dee2e6;
+        border-radius: 10px;
+        padding: 15px;
+        background-color: #f8f9fa;
+    }
+    .chat-message {
+        margin-bottom: 10px;
+        padding: 8px;
+        border-radius: 5px;
+        background-color: white;
+    }
+    .waiting-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(0, 0, 0, 0.7);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 1000;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <div class="row">
+        <!-- Main Game Area -->
+        <div class="col-lg-9">
+            <div class="card mb-3">
+                <div class="card-header bg-primary text-white">
+                    <div class="row">
+                        <div class="col-6">
+                            <h5 class="mb-0">Sala: {{ room.code }}</h5>
+                        </div>
+                        <div class="col-6 text-end">
+                            <h5 class="mb-0">Ronda: <span id="current-round">{{ room.current_round }}</span> / {{ room.max_rounds }}</h5>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Question Area -->
+            <div class="card mb-3">
+                <div class="card-body">
+                    <div id="question-display" class="question-box">
+                        <p class="mb-0">Esperando pregunta...</p>
+                    </div>
+
+                    <!-- Question Input (only for current player) -->
+                    <div id="question-input-area" style="display: none;" class="mt-3">
+                        <div class="input-group mb-2">
+                            <span class="input-group-text">Yo nunca...</span>
+                            <input type="text" id="question-input" class="form-control"
+                                   placeholder="he viajado a otro país" maxlength="200">
+                            <button id="submit-question-btn" class="btn btn-primary">
+                                <i class="bi bi-send"></i> Enviar
+                            </button>
+                        </div>
+                        <button id="random-question-btn" class="btn btn-outline-secondary btn-sm">
+                            <i class="bi bi-shuffle"></i> Pregunta Aleatoria
+                        </button>
+                    </div>
+
+                    <!-- Answer Buttons -->
+                    <div id="answer-buttons" style="display: none;" class="mt-3">
+                        <div class="row g-3">
+                            <div class="col-6">
+                                <button id="done-it-btn" class="btn btn-danger answer-btn w-100">
+                                    <i class="bi bi-x-circle"></i> Lo he hecho<br>
+                                    <small>(Pierdes una vida)</small>
+                                </button>
+                            </div>
+                            <div class="col-6">
+                                <button id="never-btn" class="btn btn-success answer-btn w-100">
+                                    <i class="bi bi-check-circle"></i> Nunca lo he hecho<br>
+                                    <small>(Mantienes tus vidas)</small>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="waiting-message" class="text-center mt-3 text-muted" style="display: none;">
+                        Esperando respuestas de otros jugadores...
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Players Sidebar -->
+        <div class="col-lg-3">
+            <div class="card mb-3">
+                <div class="card-header bg-success text-white">
+                    <h5 class="mb-0">Jugadores</h5>
+                </div>
+                <div class="card-body p-2" id="players-sidebar">
+                    <!-- Players will be inserted here -->
+                </div>
+            </div>
+
+            <!-- Chat -->
+            <div class="card">
+                <div class="card-header bg-info text-white">
+                    <h5 class="mb-0">Chat</h5>
+                </div>
+                <div class="card-body p-2">
+                    <div id="chat-messages" class="chat-box mb-2"></div>
+                    <div class="input-group">
+                        <input type="text" id="chat-input" class="form-control"
+                               placeholder="Mensaje..." maxlength="200">
+                        <button id="send-chat-btn" class="btn btn-info">
+                            <i class="bi bi-send"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    const roomCode = '{{ room.code }}';
+    const username = '{{ username }}';
+    const wsProtocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
+    const ws = new WebSocket(`${wsProtocol}//${window.location.host}/ws/game/${roomCode}/`);
+
+    // Initialize game state from server
+    let gameState = {
+        status: '{{ room.status }}',
+        current_round: {{ room.current_round }},
+        max_rounds: {{ room.max_rounds }},
+        current_player: {% if current_player %}'{{ current_player.username|escapejs }}'{% else %}null{% endif %},
+        current_question: {% if current_question %}'{{ current_question.question_text|escapejs }}'{% else %}null{% endif %},
+        question_asker: {% if current_question %}'{{ current_question.player.username|escapejs }}'{% else %}null{% endif %},
+        answered_usernames: [],
+        players: [
+            {% for p in players %}
+            {
+                username: '{{ p.username|escapejs }}',
+                lives: {{ p.lives }},
+                is_eliminated: {{ p.is_eliminated|lower }},
+                turn_order: {{ p.turn_order }}
+            }{% if not forloop.last %},{% endif %}
+            {% endfor %}
+        ],
+        winner: null
+    };
+
+    ws.onopen = function() {
+        console.log('WebSocket connected');
+        // Update UI with initial state
+        updateGameState();
+    };
+
+    ws.onmessage = function(e) {
+        const data = JSON.parse(e.data);
+        console.log('Message received:', data);
+
+        if (data.type === 'game_started') {
+            gameState = data.game_state;
+            updateGameState();
+        } else if (data.type === 'question_submitted') {
+            gameState = data.game_state;
+            updateGameState();
+        } else if (data.type === 'answer_recorded') {
+            gameState = data.game_state;
+            updateGameState();
+        } else if (data.type === 'turn_advanced') {
+            gameState = data.game_state;
+            updateGameState();
+        } else if (data.type === 'game_finished') {
+            window.location.href = `/results/${roomCode}/`;
+        } else if (data.type === 'chat_message') {
+            addChatMessage(data.username, data.message);
+        } else if (data.type === 'random_question') {
+            document.getElementById('question-input').value = data.question;
+        } else if (data.type === 'error') {
+            alert(data.message);
+        }
+    };
+
+    function updateGameState() {
+        if (!gameState) return;
+
+        // Update round
+        document.getElementById('current-round').textContent = gameState.current_round;
+
+        // Update players list
+        updatePlayersList();
+
+        // Update question display and controls
+        const isMyTurn = gameState.current_player === username;
+        const hasQuestion = gameState.current_question !== null;
+        const hasAnswered = gameState.answered_usernames.includes(username);
+        const isAsker = gameState.question_asker === username;
+
+        // Question display
+        const questionDisplay = document.getElementById('question-display');
+        if (hasQuestion) {
+            questionDisplay.innerHTML = `<p class="mb-0">"Yo nunca ${gameState.current_question}"</p>`;
+        } else if (isMyTurn) {
+            questionDisplay.innerHTML = `<p class="mb-0">Es tu turno, escribe una pregunta</p>`;
+        } else {
+            questionDisplay.innerHTML = `<p class="mb-0">Es el turno de ${gameState.current_player}</p>`;
+        }
+
+        // Question input
+        document.getElementById('question-input-area').style.display =
+            (isMyTurn && !hasQuestion) ? 'block' : 'none';
+
+        // Answer buttons
+        document.getElementById('answer-buttons').style.display =
+            (hasQuestion && !isAsker && !hasAnswered) ? 'block' : 'none';
+
+        // Waiting message
+        const waitingMsg = document.getElementById('waiting-message');
+        if (hasQuestion && isAsker) {
+            waitingMsg.textContent = 'Esperando respuestas de otros jugadores...';
+            waitingMsg.style.display = 'block';
+        } else if (hasQuestion && hasAnswered) {
+            waitingMsg.textContent = 'Esperando respuestas de otros jugadores...';
+            waitingMsg.style.display = 'block';
+        } else {
+            waitingMsg.style.display = 'none';
+        }
+    }
+
+    function updatePlayersList() {
+        const sidebar = document.getElementById('players-sidebar');
+        sidebar.innerHTML = '';
+
+        gameState.players.forEach(player => {
+            const isCurrentPlayer = player.username === gameState.current_player;
+            const div = document.createElement('div');
+            div.className = `card mb-2 player-card ${isCurrentPlayer ? 'current-turn' : ''}
+                             ${player.is_eliminated ? 'eliminated' : ''}`;
+            div.innerHTML = `
+                <div class="card-body p-2">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <strong>${player.username}</strong>
+                            ${isCurrentPlayer ? '<br><small class="text-warning">En turno</small>' : ''}
+                        </div>
+                        <div>
+                            <span class="badge ${player.is_eliminated ? 'bg-secondary' : 'bg-danger'} life-badge">
+                                ${'❤️'.repeat(player.lives)}
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            `;
+            sidebar.appendChild(div);
+        });
+    }
+
+    // Submit question
+    document.getElementById('submit-question-btn').addEventListener('click', function() {
+        const questionInput = document.getElementById('question-input');
+        const question = questionInput.value.trim();
+
+        if (!question) {
+            alert('Por favor escribe una pregunta');
+            return;
+        }
+
+        ws.send(JSON.stringify({
+            type: 'submit_question',
+            username: username,
+            question: question
+        }));
+
+        questionInput.value = '';
+    });
+
+    // Random question
+    document.getElementById('random-question-btn').addEventListener('click', function() {
+        ws.send(JSON.stringify({
+            type: 'use_random_question',
+            username: username
+        }));
+    });
+
+    // Answer buttons
+    document.getElementById('done-it-btn').addEventListener('click', function() {
+        ws.send(JSON.stringify({
+            type: 'submit_answer',
+            username: username,
+            has_done_it: true
+        }));
+    });
+
+    document.getElementById('never-btn').addEventListener('click', function() {
+        ws.send(JSON.stringify({
+            type: 'submit_answer',
+            username: username,
+            has_done_it: false
+        }));
+    });
+
+    // Chat
+    function sendChatMessage() {
+        const chatInput = document.getElementById('chat-input');
+        const message = chatInput.value.trim();
+
+        if (message) {
+            ws.send(JSON.stringify({
+                type: 'send_message',
+                username: username,
+                message: message
+            }));
+            chatInput.value = '';
+        }
+    }
+
+    document.getElementById('send-chat-btn').addEventListener('click', sendChatMessage);
+    document.getElementById('chat-input').addEventListener('keypress', function(e) {
+        if (e.key === 'Enter') sendChatMessage();
+    });
+
+    function addChatMessage(user, message) {
+        const chatMessages = document.getElementById('chat-messages');
+        const div = document.createElement('div');
+        div.className = 'chat-message';
+        div.innerHTML = `<strong>${user}:</strong> ${message}`;
+        chatMessages.appendChild(div);
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+    }
+
+    // Allow Enter key for question input
+    document.getElementById('question-input').addEventListener('keypress', function(e) {
+        if (e.key === 'Enter') {
+            document.getElementById('submit-question-btn').click();
+        }
+    });
+</script>
+{% endblock %}

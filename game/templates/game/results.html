@@ -1,0 +1,93 @@
+{% extends 'game/base.html' %}
+
+{% block title %}Resultados - Sala {{ room.code }}{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-body p-5 text-center">
+                    <h1 class="display-3 mb-4">🎉 ¡Juego Terminado! 🎉</h1>
+
+                    {% if winner %}
+                    <div class="alert alert-success mb-4">
+                        <h2 class="mb-0">🏆 Ganador: {{ winner.username }} 🏆</h2>
+                        <p class="mb-0">Con {{ winner.lives }} vida{{ winner.lives|pluralize }} restante{{ winner.lives|pluralize }}</p>
+                    </div>
+                    {% else %}
+                    <div class="alert alert-warning mb-4">
+                        <h2 class="mb-0">Empate</h2>
+                    </div>
+                    {% endif %}
+
+                    <h3 class="mb-3">Tabla de Posiciones</h3>
+                    <div class="table-responsive mb-4">
+                        <table class="table table-striped">
+                            <thead>
+                                <tr>
+                                    <th>Posición</th>
+                                    <th>Jugador</th>
+                                    <th>Vidas Restantes</th>
+                                    <th>Estado</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for player in players %}
+                                <tr class="{% if player == winner %}table-success{% endif %}">
+                                    <td>
+                                        {% if forloop.counter == 1 %}
+                                            🥇
+                                        {% elif forloop.counter == 2 %}
+                                            🥈
+                                        {% elif forloop.counter == 3 %}
+                                            🥉
+                                        {% else %}
+                                            {{ forloop.counter }}
+                                        {% endif %}
+                                    </td>
+                                    <td><strong>{{ player.username }}</strong></td>
+                                    <td>{{ player.lives }}</td>
+                                    <td>
+                                        {% if player.is_eliminated %}
+                                            <span class="badge bg-danger">Eliminado</span>
+                                        {% else %}
+                                            <span class="badge bg-success">Sobrevivió</span>
+                                        {% endif %}
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="row mb-4">
+                        <div class="col-md-6">
+                            <div class="card bg-light">
+                                <div class="card-body">
+                                    <h5>Rondas Jugadas</h5>
+                                    <p class="display-6 mb-0">{{ room.current_round }}</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="card bg-light">
+                                <div class="card-body">
+                                    <h5>Jugadores</h5>
+                                    <p class="display-6 mb-0">{{ players.count }}</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="d-grid gap-2">
+                        <a href="{% url 'game:index' %}" class="btn btn-primary btn-lg">
+                            <i class="bi bi-house"></i> Volver al Inicio
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,49 @@
+{% extends 'game/base.html' %}
+
+{% block content %}
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-body p-5">
+                    <h2 class="card-title text-center mb-4">Unirse a Sala</h2>
+
+                    <form method="post">
+                        {% csrf_token %}
+
+                        <div class="mb-3">
+                            <label for="room_code" class="form-label">Código de Sala</label>
+                            <input type="text" class="form-control text-uppercase" id="room_code"
+                                   name="room_code" required maxlength="6"
+                                   placeholder="Ej: ABC123" style="font-size: 1.5rem; letter-spacing: 0.2em; text-align: center;">
+                            <div class="form-text">Código de 6 caracteres proporcionado por el host</div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="username" class="form-label">Tu Nombre</label>
+                            <input type="text" class="form-control" id="username" name="username"
+                                   required maxlength="50" placeholder="Ingresa tu nombre">
+                        </div>
+
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-primary btn-lg">
+                                <i class="bi bi-box-arrow-in-right"></i> Unirse
+                            </button>
+                            <a href="{% url 'game:index' %}" class="btn btn-outline-secondary">
+                                <i class="bi bi-arrow-left"></i> Volver
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Auto uppercase room code
+    document.getElementById('room_code').addEventListener('input', function(e) {
+        this.value = this.value.toUpperCase();
+    });
+</script>
+{% endblock %}

@@ -1,0 +1,452 @@
+[
+    {
+        "model": "game.question",
+        "pk": 1,
+        "fields": {
+            "text": "he viajado a otro país",
+            "category": "travel",
+            "is_active": true
+        }
+    },
+    {
+        "model": "game.question",
+        "pk": 2,
+        "fields": {
+            "text": "he comido comida exótica o rara",
+            "category": "food",
+            "is_active": true
+        }
+    },
+    {
+        "model": "game.question",
+        "pk": 3,
+        "fields": {
+            "text": "he saltado en paracaídas",
+            "category": "adventures",
+            "is_active": true
+        }
+    },
+    {
+        "model": "game.question",
+        "pk": 4,
+        "fields": {
+            "text": "he besado a alguien en público",
+            "category": "relationships",
+            "is_active": true
+        }
+    },
+    {
+        "model": "game.question",
+        "pk": 5,
+        "fields": {
+            "text": "he cantado karaoke",
+            "category": "embarrassing",
+            "is_active": true
+        }
+    },
+    {
+        "model": "game.question",
+        "pk": 6,
+        "fields": {
+            "text": "he dormido en una tienda de campaña",
+            "category": "adventures",
+            "is_active": true
+        }
+    },
+    {
+        "model": "game.question",
+        "pk": 7,
+        "fields": {
+            "text": "he cocinado un plato que salió mal",
+            "category": "food",
+            "is_active": true
+        }
+    },
+    {
+        "model": "game.question",
+        "pk": 8,
+        "fields": {
+            "text": "he hecho trampa en un juego",
+            "category": "general",
+            "is_active": true
+        }
+    },
+    {
+        "model": "game.question",
+        "pk": 9,
+        "fields": {
+            "text": "he llorado viendo una película",
+            "category": "general",
+            "is_active": true
+        }
+    },
+    {
+        "model": "game.question",
+        "pk": 10,
+        "fields": {
+            "text": "he enviado un mensaje a la persona equivocada",
+            "category": "embarrassing",
+            "is_active": true
+        }
+    },
+    {
+        "model": "game.question",
+        "pk": 11,
+        "fields": {
+            "text": "he nadado en el océano",
+            "category": "adventures",
+            "is_active": true
+        }
+    },
+    {
+        "model": "game.question",
+        "pk": 12,
+        "fields": {
+            "text": "he olvidado el cumpleaños de alguien importante",
+            "category": "relationships",
+            "is_active": true
+        }
+    },
+    {
+        "model": "game.question",
+        "pk": 13,
+        "fields": {
+            "text": "he hablado solo en público",
+            "category": "embarrassing",
+            "is_active": true
+        }
+    },
+    {
+        "model": "game.question",
+        "pk": 14,
+        "fields": {
+            "text": "he comido pizza fría del día anterior",
+            "category": "food",
+            "is_active": true
+        }
+    },
+    {
+        "model": "game.question",
+        "pk": 15,
+        "fields": {
+            "text": "he viajado en avión",
+            "category": "travel",
+            "is_active": true
+        }
+    },
+    {
+        "model": "game.question",
+        "pk": 16,
+        "fields": {
+            "text": "he roto algo importante de alguien más",
+            "category": "general",
+            "is_active": true
+        }
+    },
+    {
+        "model": "game.question",
+        "pk": 17,
+        "fields": {
+            "text": "he mentido sobre mi edad",
+            "category": "general",
+            "is_active": true
+        }
+    },
+    {
+        "model": "game.question",
+        "pk": 18,
+        "fields": {
+            "text": "he bailado bajo la lluvia",
+            "category": "adventures",
+            "is_active": true
+        }
+    },
+    {
+        "model": "game.question",
+        "pk": 19,
+        "fields": {
+            "text": "he comido insectos",
+            "category": "food",
+            "is_active": true
+        }
+    },
+    {
+        "model": "game.question",
+        "pk": 20,
+        "fields": {
+            "text": "he acampado al aire libre",
+            "category": "adventures",
+            "is_active": true
+        }
+    },
+    {
+        "model": "game.question",
+        "pk": 21,
+        "fields": {
+            "text": "he fingido estar enfermo para no ir a algún lugar",
+            "category": "general",
+            "is_active": true
+        }
+    },
+    {
+        "model": "game.question",
+        "pk": 22,
+        "fields": {
+            "text": "he perdido un teléfono celular",
+            "category": "general",
+            "is_active": true
+        }
+    },
+    {
+        "model": "game.question",
+        "pk": 23,
+        "fields": {
+            "text": "he estado despierto toda la noche",
+            "category": "general",
+            "is_active": true
+        }
+    },
+    {
+        "model": "game.question",
+        "pk": 24,
+        "fields": {
+            "text": "he viajado solo/a",
+            "category": "travel",
+            "is_active": true
+        }
+    },
+    {
+        "model": "game.question",
+        "pk": 25,
+        "fields": {
+            "text": "he cocinado para más de 10 personas",
+            "category": "food",
+            "is_active": true
+        }
+    },
+    {
+        "model": "game.question",
+        "pk": 26,
+        "fields": {
+            "text": "he hecho bungee jumping",
+            "category": "adventures",
+            "is_active": true
+        }
+    },
+    {
+        "model": "game.question",
+        "pk": 27,
+        "fields": {
+            "text": "he tenido una cita a ciegas",
+            "category": "relationships",
+            "is_active": true
+        }
+    },
+    {
+        "model": "game.question",
+        "pk": 28,
+        "fields": {
+            "text": "he tropezado en público",
+            "category": "embarrassing",
+            "is_active": true
+        }
+    },
+    {
+        "model": "game.question",
+        "pk": 29,
+        "fields": {
+            "text": "he visto el amanecer desde la playa",
+            "category": "travel",
+            "is_active": true
+        }
+    },
+    {
+        "model": "game.question",
+        "pk": 30,
+        "fields": {
+            "text": "he probado sushi",
+            "category": "food",
+            "is_active": true
+        }
+    },
+    {
+        "model": "game.question",
+        "pk": 31,
+        "fields": {
+            "text": "he escalado una montaña",
+            "category": "adventures",
+            "is_active": true
+        }
+    },
+    {
+        "model": "game.question",
+        "pk": 32,
+        "fields": {
+            "text": "he olvidado el nombre de alguien segundos después de conocerle",
+            "category": "embarrassing",
+            "is_active": true
+        }
+    },
+    {
+        "model": "game.question",
+        "pk": 33,
+        "fields": {
+            "text": "he quedado dormido en el transporte público",
+            "category": "general",
+            "is_active": true
+        }
+    },
+    {
+        "model": "game.question",
+        "pk": 34,
+        "fields": {
+            "text": "he estado en un concierto",
+            "category": "general",
+            "is_active": true
+        }
+    },
+    {
+        "model": "game.question",
+        "pk": 35,
+        "fields": {
+            "text": "he visitado un museo",
+            "category": "travel",
+            "is_active": true
+        }
+    },
+    {
+        "model": "game.question",
+        "pk": 36,
+        "fields": {
+            "text": "he comido caracoles",
+            "category": "food",
+            "is_active": true
+        }
+    },
+    {
+        "model": "game.question",
+        "pk": 37,
+        "fields": {
+            "text": "he buceado",
+            "category": "adventures",
+            "is_active": true
+        }
+    },
+    {
+        "model": "game.question",
+        "pk": 38,
+        "fields": {
+            "text": "he escrito una carta de amor",
+            "category": "relationships",
+            "is_active": true
+        }
+    },
+    {
+        "model": "game.question",
+        "pk": 39,
+        "fields": {
+            "text": "he cantado en la ducha",
+            "category": "general",
+            "is_active": true
+        }
+    },
+    {
+        "model": "game.question",
+        "pk": 40,
+        "fields": {
+            "text": "he practicado un deporte extremo",
+            "category": "adventures",
+            "is_active": true
+        }
+    },
+    {
+        "model": "game.question",
+        "pk": 41,
+        "fields": {
+            "text": "he perdido una apuesta",
+            "category": "general",
+            "is_active": true
+        }
+    },
+    {
+        "model": "game.question",
+        "pk": 42,
+        "fields": {
+            "text": "he viajado en tren",
+            "category": "travel",
+            "is_active": true
+        }
+    },
+    {
+        "model": "game.question",
+        "pk": 43,
+        "fields": {
+            "text": "he probado comida picante extrema",
+            "category": "food",
+            "is_active": true
+        }
+    },
+    {
+        "model": "game.question",
+        "pk": 44,
+        "fields": {
+            "text": "he montado a caballo",
+            "category": "adventures",
+            "is_active": true
+        }
+    },
+    {
+        "model": "game.question",
+        "pk": 45,
+        "fields": {
+            "text": "he bloqueado a alguien en redes sociales",
+            "category": "relationships",
+            "is_active": true
+        }
+    },
+    {
+        "model": "game.question",
+        "pk": 46,
+        "fields": {
+            "text": "he intentado un baile viral de TikTok",
+            "category": "embarrassing",
+            "is_active": true
+        }
+    },
+    {
+        "model": "game.question",
+        "pk": 47,
+        "fields": {
+            "text": "he estado en un país donde no hablaba el idioma",
+            "category": "travel",
+            "is_active": true
+        }
+    },
+    {
+        "model": "game.question",
+        "pk": 48,
+        "fields": {
+            "text": "he comido algo directamente del refrigerador sin plato",
+            "category": "food",
+            "is_active": true
+        }
+    },
+    {
+        "model": "game.question",
+        "pk": 49,
+        "fields": {
+            "text": "he hecho rafting",
+            "category": "adventures",
+            "is_active": true
+        }
+    },
+    {
+        "model": "game.question",
+        "pk": 50,
+        "fields": {
+            "text": "he enviado un mensaje de texto mientras caminaba y chocado con algo",
+            "category": "embarrassing",
+            "is_active": true
+        }
+    }
+]
